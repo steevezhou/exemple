@@ -26,11 +26,9 @@ L'ajout de OR 1=1 crée une condition toujours vraie en logique booléenne, ce q
 
 === Q2. Dans le Lab 2, quel est le rôle précis des caractères -- (ou # selon la base de données) à la fin de votre injection ? Pourquoi cela permet-il de se passer du mot de passe ?
 Les caractères -- ou # signalent le début d'un commentaire SQL, ce qui oblige la base de données à ignorer tout le code qui suit, notamment la vérification du mot de passe, permettant ainsi une connexion sans le connaître.
-=== Q3. Dans le Lab 3 (UNION), pourquoi est-il obligatoire de connaître le nombre exact de colonnes avant de pouvoir extraire des données ? Que se passe-t-il si les deux requêtes n’ont pas la même structure ?
 
 === Q3. Dans le Lab 3 (UNION), pourquoi est-il obligatoire de connaître le nombre exact de colonnes avant de pouvoir extraire des données ? Que se passe-t-il si les deux requêtes n’ont pas la même structure ?
-L'opérateur UNION sert à fusionner deux tableaux de résultats ; il est donc techniquement obligatoire que les deux requêtes aient exactement le même nombre de colonnes et des types de données compatibles pour que la fusion fonctionne sans erreur.
-=== Q4. Quelle est la meilleure méthode de protection (côté code PHP/Java/C#) pour empêcher totalement les injections SQL, rendant les caractères comme ' ou OR inefficaces ?
+L'opérateur UNION sert à fusionner deux tableaux de résultats, il est donc techniquement obligatoire que les deux requêtes aient exactement le même nombre de colonnes et des types de données compatibles pour que la fusion fonctionne sans erreur.
 
 === Q4. Quelle est la meilleure méthode de protection (côté code PHP/Java/C#) pour empêcher totalement les injections SQL, rendant les caractères comme ' ou OR inefficaces ?
 La méthode de protection la plus efficace est l'utilisation de requêtes préparées (Prepared Statements), car elles séparent la structure SQL des données utilisateur, traitant ainsi les caractères spéciaux comme du simple texte et non comme du code exécutable.
