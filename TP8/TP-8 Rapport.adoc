@@ -1,0 +1,19 @@
+= Lab 1 : Vulnérabilité CSRF sans aucune protection
+
+image::Lab1.png[Capture Challenge 1]
+
+= Lab 2 : Contournement d’un jeton CSRF mal implémenté
+
+image::Lab2.png[Capture Challenge 1]
+
+= Questions de Synthèse
+
+== 1. Architecture : Expliquez avec vos propres mots pourquoi l’attaque CSRF du Lab 1 ne fonctionnerait pas si la victime s’était déconnectée du site cible juste avant de visiter la page malveillante de l’attaquant ?
+L'attaque CSRF base toute sa réussite sur le fait que la victime possède une session active. Si l'utilisateur se déconnecte, son cookie de session est détruit ou invalidé. Par conséquent, quand la page malveillante enverra la requête cachée, le serveur cible la rejettera car il considérera que la demande vient d'un simple visiteur non connecté (anonyme).
+
+== 2. Logique applicative : Dans le Lab 2, quelle est la faille de logique algorithmique (côté serveur) qui a permis au jeton de l’attaquant d’être accepté pour valider l’action de la victime ? Comment le développeur aurait-il dû coder sa vérification ?
+La faille côté serveur est que l'algorithme vérifiait seulement si le jeton fourni existait dans sa base, sans vérifier à qui il appartenait. L'attaquant a donc pu fournir son propre jeton valide.
+La bonne pratique : Le développeur aurait dû coder une vérification stricte liant le jeton à la session. Il fallait vérifier que jeton_reçu == jeton_de_la_session_en_cours.
+
+== 3. Analyse Mutillidae (Lab 3) : Lors de ce dernier laboratoire, vous avez hébergé votre page exploit-csrf.html localement (ou sur un serveur tiers) et non sur le serveur Mutillidae lui-même. Expliquez pourquoi le navigateur a tout de même accepté d’envoyer le cookie de session PHP (PHPSESSID) de l’utilisateur à Mutillidae lors de la soumission automatique du formulaire ?
+C'est lié au fonctionnement historique et standard du web : par défaut, un navigateur web joint automatiquement les cookies d'un domaine cible (ici, Mutillidae) à chaque fois qu'une requête part vers ce domaine, peu importe le site d'origine qui a déclenché cette requête. C'est précisément ce comportement automatique (appelé l'envoi des "cookies ambiants") qui rend les attaques CSRF possibles si aucune protection n'est mise en place.
