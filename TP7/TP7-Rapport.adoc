@@ -1,0 +1,34 @@
+= Premier défi : XSS réfléchi via un contexte HTML
+
+== Test du niveau 1 de sécurité :
+
+1 . Non elle ne permet pas d'éviter l'attaque car il suffit juste d'utiliser un encoder URL pour encoder le script.
+
+2 . Non c'est rare de réussir par un formulaire car le code JS possède des restrictions ou des filtres qui ne permettent pas de mettre des balises ou autres. C'est pour cela qu'on passe par Burp Suite. Mais c'est tout a fait possible si c'est dans une colonne dédié à un site Web.
+
+3 . Dans le fichier dns-lookup.php, les sécurités reposent généralement sur la validation des entrées (via des expressions régulières ou filter_var) et l'échappement des caractères avec des fonctions comme escapeshellarg() ou htmlspecialchars().
+
+4 . Pour une attaque XSS, les caractères typiques sont les chevrons (<, >), les guillemets (", '), ainsi que les parenthèses et le slash (/) pour manipuler les balises et exécuter du JavaScript.
+
+== Test du niveau 5 de sécurité :
+
+5 . Le niveau de sécurité 5 (généralement le plus élevé dans cet environnement d'exercice comme Mutillidae) permet d'éviter l'attaque avec Burp Suite car il impose l'utilisation exclusive de la méthode POST, empêchant ainsi la modification des paramètres via l'URL (GET) ou d'autres vecteurs mixtes.
+
+6 . Dans le fichier dns-lookup.php, la variable spécifique associée à ce niveau de protection est $lProtectAgainstMethodTampering
+
+7 . L'instruction en ligne 44 utilise une structure ternaire pour renforcer la sécurité : elle vérifie si la protection contre la manipulation de méthode est activée ; si c'est le cas, elle force la récupération de la donnée uniquement via $_POST["target_host"], sinon elle accepte $_REQUEST (qui mélange GET et POST), ce qui est moins sécurisé.
+
+8 . La protection contre les injections de commandes vérifie la présence de métacaractères système (comme ;, |, &&) afin d'empêcher l'exécution de commandes non autorisées sur le serveur. La fonction htmlspecialchars() est celle qui permet d'éviter spécifiquement les attaques XSS en neutralisant les balises HTML.
+
+== Deuxième défi : XSS permanent via une page affichant des logs
+
+2 . L’attaque échoue car le niveau 5 active des filtres stricts qui bloquent l'exécution des métacaractères et des scripts malveillants.
+
+3 . Le fichier montre l'activation de $lProtectAgainstCommandInjection, $lProtectAgainstXSS et $lProtectAgainstMethodTampering. La validation en entrée est insuffisante car elle peut être contournée par des encodages complexes ou des erreurs de logique dans les filtres (Regex).
+
+4 . Elles forcent l'usage de la méthode POST, appliquent une liste blanche de caractères autorisés et encodent les sorties pour rendre toute injection inoffensive pour le navigateur ou le système.
+
+5 . En ASP.NET, on utilise HttpUtility.HtmlEncode(), en Java, HtmlUtils.htmlEscape(), et en Python (Jinja2), le filtre | e pour l'auto-échappement.
+
+6 . Il faut appliquer la défense en profondeur en combinant l'encodage systématique des données à l'affichage et la mise en place d'une Content Security Policy (CSP).
+
