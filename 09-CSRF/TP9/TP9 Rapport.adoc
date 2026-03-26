@@ -1,0 +1,28 @@
+= Séance 09 : Applications Cybersécurité - Études de cas CSRF
+:toc: left
+:toc-title: Sommaire
+
+* Sommaire
+
+- Introduction
+- Partie 1 : Travaux Pratiques (Mini-TPs CSRF)
+- Partie 2 : Étude de cas (Cas Lama 2023)
+- Partie 3 : Annexes techniques
+
+La session stocke les données directement sur le serveur, ce qui est très sécurisé car l'utilisateur ne peut rien modifier.
+Le cookie enregistre les informations dans le navigateur de l'utilisateur, c'est pratique mais ça reste modifiable par quelqu'un de malveillant.
+Le champ caché place la donnée directement dans le code de la page web, ce qui est visible par toute personne qui inspecte la page.
+
+== Question C.3 : Protection CSRF
+
+Pour la méthode Synchronizer Token, le serveur garde le jeton en mémoire de son côté, et le client le place simplement dans un champ caché.
+Pour la méthode Double Submit, le serveur ne garde rien en mémoire, mais le client envoie le jeton à la fois dans un cookie et dans un champ caché pour faire une double vérification.
+Dans le framework CodeIgniter, il faut d'abord modifier la classe Security pour utiliser la protection par session.
+Il faut ensuite activer le filtre de sécurité dans la classe Filters.
+Enfin, dans les vues HTML, les développeurs doivent utiliser une fonction spécifique pour générer automatiquement le champ caché.
+
+== Question C.4 : L'interface API et la liste blanche
+
+L'API est bloquée car le filtre de sécurité s'applique désormais à toutes les pages du site, et les requêtes de l'API n'envoient pas de jeton de validation.
+Pour régler ce problème, il faut créer une exception dans le fichier des filtres.
+Il suffit d'ajouter une ligne de code avec une expression régulière pour dire au système d'ignorer la sécurité sur les adresses de l'API.
